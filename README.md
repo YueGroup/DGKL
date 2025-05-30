@@ -92,70 +92,6 @@ DGKL/
 └── Paper/                   # Publication materials
 ```
 
-## 🚀 Quick Start
-
-### 1. Data Preparation
-First, download and prepare the datasets:
-
-```python
-from cat_uncertainty.data import DataModule
-
-# For CatHub dataset
-datamodule = DataModule(
-    dataset="cathub",
-    batch_size=32,
-    num_workers=4
-)
-
-# For OC20 dataset
-datamodule = DataModule(
-    dataset="oc20",
-    batch_size=16,
-    num_workers=4
-)
-```
-
-### 2. Training DGKL Model
-
-```python
-from cat_uncertainty.dgkl import DGKL
-from cat_uncertainty.graph_models import SchNet
-
-# Initialize GNN backbone
-gnn = SchNet(
-    hidden_channels=128,
-    num_filters=128,
-    num_interactions=6,
-    num_gaussians=50
-)
-
-# Initialize DGKL model
-model = DGKL(
-    gnn_model=gnn,
-    num_inducing_points=500,
-    kernel_type="rff",  # Random Fourier Features
-    dual_level=True     # Enable atomic-level uncertainty
-)
-
-# Train the model
-trainer = pl.Trainer(
-    max_epochs=100,
-    gpus=1,
-    precision=16
-)
-trainer.fit(model, datamodule)
-```
-
-### 3. Making Predictions with Uncertainty
-
-```python
-# Make predictions
-predictions, uncertainties = model.predict(test_data)
-
-# For atomic-level predictions
-atomic_preds, atomic_uncerts = model.predict_atomic(test_data)
-```
-
 ## 📊 Reproducing Paper Results
 
 To reproduce the results from our paper, navigate to the `experiments/` directory and run the appropriate scripts:
@@ -173,37 +109,6 @@ python script.py
 Each experiment directory contains:
 - `script.py`: Main training script
 - `*.log`: Training logs
-- Configuration files for hyperparameters
-
-## 🔬 Methodology
-
-DGKL combines the representational power of graph neural networks with the uncertainty quantification capabilities of Gaussian processes:
-
-1. **Graph Neural Network Backbone**: Extracts meaningful representations from molecular structures
-2. **Learnable Graph Kernels**: Captures similarity between molecular graphs for uncertainty estimation
-3. **Dual-Level Uncertainty**: Provides both material-level and atomic-level uncertainty estimates
-4. **Scalable Implementation**: Uses inducing points and random Fourier features for computational efficiency
-
-## 🤝 Contributing
-
-We welcome contributions! Please feel free to submit issues, fork the repository, and create pull requests.
-
-### Development Setup
-```bash
-# Clone your fork
-git clone https://github.com/yourusername/DGKL.git
-cd DGKL
-
-# Install in development mode
-poetry install --with dev
-
-# Run tests
-poetry run pytest
-
-# Format code
-poetry run black cat_uncertainty/
-poetry run isort cat_uncertainty/
-```
 
 ## ⭐ Acknowledgements
 
@@ -235,8 +140,6 @@ If you find our work useful in your research, please consider citing:
 
 For questions and feedback:
 - **Lead Author**: Osman Mamun (mamun.che06@gmail.com)
-- **GitHub Issues**: [Create an issue](https://github.com/yourusername/DGKL/issues)
-- **Discussions**: [Start a discussion](https://github.com/yourusername/DGKL/discussions)
 
 ## 📄 License
 
